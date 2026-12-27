@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d42d8">
+  <title>مين بيعرفني؟ — تحدّي الأصدقاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">؟</span><span>مين بيعرفني<span class="dot">؟</span></span></a>
+    <span class="top-note">تحدّى أصحابك 💜</span>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero panel">
+      <div class="pill">✨ تحدّي نهاية السنة</div>
+      <h1>مين أكثر شخص<br><span>بيعرفك؟</span></h1>
+      <p class="lead">أنشئ اختبارك، شارك الرابط مع أصحابك، واكتشف مين بيعرفك عن جد!</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="create-start">أنشئ اختباري <span>←</span></button>
+        <button class="btn secondary" id="open-code">عندي رابط اختبار</button>
+      </div>
+      <div class="mini-stats"><span>💜 أسئلة من اختيارك</span><span>🏆 ترتيب المشاركين</span><span>📲 مشاركة سهلة</span></div>
+    </section>
+
+    <section id="create" class="panel hidden">
+      <button class="back" data-go="home">← رجوع</button>
+      <div class="step-label">الخطوة 1 من 2</div>
+      <h2>أنشئ اختبارك الخاص</h2>
+      <p class="muted">اكتب معلومات بسيطة، ثم أضف أسئلتك وإجاباتها الصحيحة.</p>
+      <label>اسمك أو لقبك
+        <input id="owner-name" maxlength="35" placeholder="مثلاً: كايتو">
+      </label>
+      <label>عنوان الاختبار
+        <input id="quiz-title" maxlength="65" value="مين بيعرفني أكثر؟">
+      </label>
+      <div class="privacy-note">🔒 لا تكتب معلومات حساسة أو أسراراً شخصية. سيظهر اسمك وعنوان الاختبار للمشاركين.</div>
+      <div class="divider"></div>
+      <div class="row between"><h3>أسئلتك</h3><span id="question-count" class="counter">0 / 10</span></div>
+      <div id="questions-editor"></div>
+      <button class="btn dashed full" id="add-question">＋ أضف سؤالاً</button>
+      <button class="btn primary full" id="publish-quiz">أنشئ الرابط</button>
+      <p id="create-error" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="created" class="panel hidden center">
+      <div class="success-icon">✓</div>
+      <div class="pill">اختبارك صار جاهزاً!</div>
+      <h2 id="created-title">مين بيعرفني أكثر؟</h2>
+      <p class="muted">انسخ الرابط وشاركه مع أصدقائك.</p>
+      <div class="share-link" id="share-link"></div>
+      <button class="btn primary full" id="copy-link">نسخ الرابط</button>
+      <button class="btn secondary full" id="share-native">مشاركة الاختبار</button>
+      <button class="btn text-btn" id="show-results">عرض النتائج والترتيب</button>
+      <p id="copy-status" class="muted"></p>
+    </section>
+
+    <section id="join" class="panel hidden">
+      <button class="back" data-go="home">← رجوع</button>
+      <h2>افتح اختبار صديقك</h2>
+      <p class="muted">الصق رمز الاختبار أو رابطه.</p>
+      <label>الرابط أو الرمز
+        <input id="quiz-code-input" placeholder="مثلاً: A1B2C3D4">
+      </label>
+      <button class="btn primary full" id="load-by-code">ابدأ التحدي</button>
+      <p id="join-error" class="error"></p>
+    </section>
+
+    <section id="answer" class="panel hidden">
+      <div class="pill">🎯 تحدّي جديد</div>
+      <h2 id="answer-title"></h2>
+      <p id="answer-subtitle" class="muted"></p>
+      <label>اسمك أو لقبك
+        <input id="player-name" maxlength="35" placeholder="اكتب اسمك">
+      </label>
+      <div id="answer-questions"></div>
+      <button class="btn primary full" id="submit-answers">اعرف نتيجتي</button>
+      <p id="answer-error" class="error"></p>
+    </section>
+
+    <section id="result" class="panel hidden center">
+      <div class="trophy">🏆</div>
+      <div class="pill">نتيجتك</div>
+      <h2 id="result-score"></h2>
+      <p id="result-message" class="muted"></p>
+      <button class="btn primary full" id="result-again">تحدّى شخصاً آخر</button>
+      <button class="btn secondary full" id="result-board">شاهد الترتيب</button>
+    </section>
+
+    <section id="leaderboard" class="panel hidden">
+      <button class="back" data-go="home">← الرئيسية</button>
+      <div class="pill">🥇 لوحة الصدارة</div>
+      <h2 id="board-title">مين بيعرفني أكثر؟</h2>
+      <p class="muted" id="board-subtitle"></p>
+      <div id="board-list" class="board-list"></div>
+      <button class="btn secondary full" id="board-share">مشاركة الاختبار</button>
+    </section>
+
+    <footer>صُنع للمشاركة والمرح 💜 <span>•</span> لا تشارك معلومات خاصة</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
