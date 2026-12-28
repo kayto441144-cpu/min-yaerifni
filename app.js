@@ -194,3 +194,68 @@ $("logout-btn").onclick=async()=>{
 };
 
 checkSession();
+async function loadMyQuizzes(){
+  if(!db) return;
+
+  await checkSession();
+
+  if(!currentUser){
+    $("account-message").textContent="سجّل الدخول أولاً.";
+    show("account");
+    return;
+  }
+
+  const box=$("my-quizzes-list");
+  box.textContent="جارٍ تحميل اختباراتك...";
+
+  const {data,error}=await db.rpc("get_my_quizzes");
+
+  if(error){
+    box.textContent="حدث خطأ: "+error.message;
+    return;
+  }
+
+  box.innerHTML="";
+
+  if(!data || data.length===0){
+    box.textContent="لم تنشئ أي اختبار بعد.";
+    return;
+  }
+
+  data.forEach(q=>{
+    const btn=document.createElement("button");
+    btn.className="btn secondary full";
+    btn.textContent="📋 "+q.title;
+    btn.onclick=()=>loadMyQuizResults(q.id);
+    box.appendChild(btn);
+  });
+}
+
+$("my-quizzes").querySelector(".back").onclick=()=>show("home");
+
+async function loadMyQuizResults(id){
+  const box=$("my-quiz-results");
+  box.textContent="جارٍ تحميل المشاركين...";
+
+  const {data,error}=await db.rpc("get_my_quiz_results",{
+    p_quiz_id:id
+  });
+
+  if(error){
+    box.textContent="حدث خطأ: "+error.message;
+    return;
+  }
+
+  box.innerHTML="";
+
+  if(!data || data.length===0){
+    box.textContent="لم يشارك أحد في هذا الاختبار بعد.";
+    return;
+  }
+
+  data.forEach(r=>{
+    const item=document.createElement("p");
+    item.textContent="👤 "+r.player_name+" — "+r.score+"/"+r.total;
+    box.appendChild(item);
+  });
+}
