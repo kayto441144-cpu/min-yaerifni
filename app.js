@@ -8,7 +8,38 @@ const $ = id => document.getElementById(id);
 const screens = ["home","create","created","join","answer","result","leaderboard"];
 let activeQuiz = null, lastResult = null, currentLink = "";
 function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
-function needDb(){if(!db){alert("الموقع يحتاج ربط قاعدة البيانات أولاً. اتبع خطوات ملف README_AR.txt.");return false;}return true;}
+let currentUser = null;
+
+async function checkSession(){
+  if(!db) return;
+  const {data} = await db.auth.getSession();
+  currentUser = data.session?.user || null;
+}
+
+async function registerAccount(email,password){
+  const {data,error} = await db.auth.signUp({
+    email: email.trim(),
+    password
+  });
+  if(error) throw error;
+  currentUser = data.user;
+  return data;
+}
+
+async function loginAccount(email,password){
+  const {data,error} = await db.auth.signInWithPassword({
+    email: email.trim(),
+    password
+  });
+  if(error) throw error;
+  currentUser = data.user;
+}
+
+async function logoutAccount(){
+  const {error} = await db.auth.signOut();
+  if(error) throw error;
+  currentUser = null;
+}function needDb(){if(!db){alert("الموقع يحتاج ربط قاعدة البيانات أولاً. اتبع خطوات ملف README_AR.txt.");return false;}return true;}
 function clean(v){return String(v||"").trim();}
 function safeText(el,text){el.textContent=text;}
 function shareUrl(code){return location.origin+location.pathname+"?q="+encodeURIComponent(code);}
