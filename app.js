@@ -2,7 +2,7 @@
 const SUPABASE_URL = "https://bwvcolluclfiusrnwunz.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_37evPHvrNdNgdV97mf2Pow_4M-nYM6j";
 const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_URL.endsWith(".supabase.co") && SUPABASE_ANON_KEY.startsWith("sb_publishable_");
-const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const $ = id => document.getElementById(id);
 const screens = ["home","create","created","join","answer","result","leaderboard"];
