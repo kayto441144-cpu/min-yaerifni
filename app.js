@@ -31,10 +31,20 @@ async function loginAccount(email,password){
     email: email.trim(),
     password
   });
-  if(error) throw error;
-  currentUser = data.user;
-}
 
+  if(error) throw error;
+
+  currentUser = data.user;
+
+  const pendingCode = sessionStorage.getItem("pendingQuizCode");
+
+  if(pendingCode){
+    sessionStorage.removeItem("pendingQuizCode");
+    await loadQuiz(pendingCode);
+  }else{
+    show("home");
+  }
+}
 async function logoutAccount(){
   const {error} = await db.auth.signOut();
   if(error) throw error;
