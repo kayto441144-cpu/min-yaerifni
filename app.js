@@ -98,6 +98,13 @@ const {data,error}=await db.rpc("create_quiz",{p_owner_name:owner,p_title:title,
 };
 async function loadQuiz(code){
  if(!needDb())return false;
+ await checkSession();
+ if(!currentUser){
+  sessionStorage.setItem("pendingQuizCode",code);
+  $("account-message").textContent="🔒 يجب تسجيل الدخول أولاً حتى تتمكن من تجربة الاختبار.";
+  show("account");
+  return false;
+ }
  const {data,error}=await db.rpc("get_quiz",{p_code:code});
  if(error||!data)throw Error("لم نعثر على الاختبار. تأكد من الرابط.");
  activeQuiz=data;activeQuiz.code=code;
