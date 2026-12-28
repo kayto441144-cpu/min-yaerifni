@@ -5,7 +5,7 @@ const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_URL.endsWith(
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const $ = id => document.getElementById(id);
-const screens = ["home","create","created","join","answer","result","leaderboard","account"];
+const screens = ["home","create","created","join","answer","result","leaderboard","account","my-quizzes"];
 let activeQuiz = null, lastResult = null, currentLink = "";
 function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
 let currentUser = null;
