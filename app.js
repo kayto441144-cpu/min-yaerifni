@@ -5,7 +5,7 @@ const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_URL.endsWith(
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const $ = id => document.getElementById(id);
-const screens = ["home","create","created","join","answer","result","leaderboard"];
+const screens = ["home","create","created","join","answer","result","leaderboard","account"];
 let activeQuiz = null, lastResult = null, currentLink = "";
 function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
 let currentUser = null;
@@ -128,3 +128,30 @@ $("share-native").onclick=async()=>{if(navigator.share)await navigator.share({ti
 $("board-share").onclick=()=>$("share-native").click();
 const params=new URLSearchParams(location.search),initialCode=params.get("q");
 if(initialCode){loadQuiz(parseCode(initialCode)).catch(e=>{show("join");$("join-error").textContent=e.message;});}
+$("register-btn").onclick=async()=>{
+ try{
+  const email=clean($("account-email").value);
+  const password=$("account-password").value;
+  if(!email||password.length<6)throw Error("أدخل بريداً إلكترونياً وكلمة مرور من 6 أحرف على الأقل.");
+  await registerAccount(email,password);
+  $("account-message").textContent="تم إنشاء الحساب بنجاح!";
+ }catch(e){$("account-message").textContent=e.message;}
+};
+
+$("login-btn").onclick=async()=>{
+ try{
+  const email=clean($("account-email").value);
+  const password=$("account-password").value;
+  await loginAccount(email,password);
+  $("account-message").textContent="تم تسجيل الدخول بنجاح!";
+ }catch(e){$("account-message").textContent=e.message;}
+};
+
+$("logout-btn").onclick=async()=>{
+ try{
+  await logoutAccount();
+  $("account-message").textContent="تم تسجيل الخروج.";
+ }catch(e){$("account-message").textContent=e.message;}
+};
+
+checkSession();
