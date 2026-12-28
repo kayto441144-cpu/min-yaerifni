@@ -44,7 +44,18 @@ function clean(v){return String(v||"").trim();}
 function safeText(el,text){el.textContent=text;}
 function shareUrl(code){return location.origin+location.pathname+"?q="+encodeURIComponent(code);}
 function parseCode(value){let v=clean(value);try{if(v.includes("?")){const u=new URL(v);v=u.searchParams.get("q")||v;}}catch{}return v.toUpperCase();}
-$("create-start").onclick=()=>{show("create");if(!$("questions-editor").children.length)addQuestion();};
+$("create-start").onclick=async()=>{
+  await checkSession();
+
+  if(!currentUser){
+    $("account-message").textContent="⚠️ تنبيه: إذا لم تسجل الدخول، فلن يُحفظ اختبارك ضمن اختبارات حسابك. سجّل الدخول أولاً.";
+    show("account");
+    return;
+  }
+
+  show("create");
+  if(!$("questions-editor").children.length)addQuestion();
+};
 $("open-code").onclick=()=>show("join");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 $("add-question").onclick=addQuestion;
@@ -76,7 +87,9 @@ $("publish-quiz").onclick=async()=>{
   if(owner.length<2)throw Error("اكتب اسماً من حرفين على الأقل.");
   if(!title)throw Error("اكتب عنوان الاختبار.");
   $("publish-quiz").disabled=true;$("publish-quiz").textContent="جارٍ إنشاء الاختبار...";
-  const {data,error}=await db.rpc("create_quiz",{p_owner_name:owner,p_title:title,p_questions:questions});
+  await checkSession();
+if(!currentUser)throw Error("يجب تسجيل الدخول أولاً حتى تتمكن من حفظ اختبارك.");
+const {data,error}=await db.rpc("create_quiz",{p_owner_name:owner,p_title:title,p_questions:questions});
   if(error)throw error;
   activeQuiz={code:data,owner_name:owner,title};currentLink=shareUrl(data);
   safeText($("created-title"),title);safeText($("share-link"),currentLink);show("created");
