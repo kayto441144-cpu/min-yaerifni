@@ -1,5 +1,5 @@
 // إعداد الاتصال: ضع بيانات مشروع Supabase هنا بعد إنشائه.
-const SUPABASE_URL = "NEXT_PUBLIC_SUPABASE_URL=https://bwvcolluclfiusrnwunz.supabase.co";
+const SUPABASE_URL = "https://bwvcolluclfiusrnwunz.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_37evPHvrNdNgdV97mf2Pow_4M-nYM6j";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
