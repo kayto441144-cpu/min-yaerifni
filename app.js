@@ -21,8 +21,17 @@ async function registerAccount(email,password){
     email: email.trim(),
     password
   });
+
   if(error) throw error;
-  currentUser = data.user;
+
+  if(data.session){
+    currentUser = data.user;
+    show("home");
+  }else{
+    currentUser = null;
+    throw Error("تم إنشاء حسابك! افتح بريدك الإلكتروني واضغط Confirm your email، ثم سجّل الدخول.");
+  }
+
   return data;
 }
 
